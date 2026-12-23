@@ -1,73 +1,52 @@
-# Welcome to your Lovable project
+# SMART Goal Assistant
 
-## Project info
+Paste in a goal and AI tells you whether it's a good one and how to make it better.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+SMART means Specific, Measurable, Achievable, Relevant and Time-bound. This checks all five.
 
-## How can I edit this code?
+## Get started
 
-There are several ways of editing your application.
+There's nothing to install.
 
-**Use Lovable**
+1. [Open the app](https://ashley-pettit.github.io/Smart-Goal-Assessor/).
+2. Type in your goal, or use **Goal Ideas** if you're stuck for one.
+3. Read the feedback, fix your goal and check it again.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+Keep private details out of your goal, because it's sent to an AI to be checked.
 
-Changes made via Lovable will be committed automatically to this repo.
+## Rather just ask Claude?
 
-**Use your preferred IDE**
+Paste this into [Claude](https://claude.ai) (or another AI):
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+```
+Check my goal against SMART (Specific, Measurable, Achievable, Relevant, Time-bound).
+Score each one out of 5, tell me what's missing, then rewrite the goal in one or two plain sentences.
+My goal is: (put it here)
+```
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+---
 
-Follow these steps:
+# The nerdy bit
+
+Everything below is for people who want to know how it works or change it.
+
+## How it works
+
+- The app is Vite, TypeScript, React, shadcn-ui and Tailwind CSS. It was built with [Lovable](https://lovable.dev).
+- Two Supabase functions do the AI part: `supabase/functions/analyze-goal` checks a goal and `supabase/functions/generate-goals` suggests some.
+- It's published on GitHub Pages.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org).
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+git clone https://github.com/Ashley-Pettit/Smart-Goal-Assessor.git
+cd Smart-Goal-Assessor
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## Change it with Claude
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Open the **Code** tab in the [Claude desktop app](https://claude.ai/download) and ask in plain words, for example: "Get https://github.com/Ashley-Pettit/Smart-Goal-Assessor running on this computer, then make the buttons bigger."
