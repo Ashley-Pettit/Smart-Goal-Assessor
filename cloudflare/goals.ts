@@ -1,7 +1,6 @@
 import { askJson, text } from './kit/ask';
-import { Say } from './kit/say';
+import { Say, type Row } from './kit/say';
 import type { Call } from './kit/small';
-import type { Row } from './kit/types';
 
 const parts = ['specific', 'measurable', 'achievable', 'relevant', 'timeBound'] as const;
 const yes = (v: unknown) => v === true || v === 'true';
@@ -47,7 +46,7 @@ export const goalIdeas: Call = async (b, from) => {
     : `${said('Role', c.roleDescription)}${said("Their leader's priorities", c.leaderPriorities)}${said('Plans to line up with', [c.schoolPlans, c.functionalAreaPlan, c.aipContext].map((x) => text(x)).filter(Boolean).join('; '))}${said('Competencies', c.competencies)}${said('Their own priorities', c.priorities)}${said('Outcomes they want', c.specificOutcomes)}`;
   if (!papers && !about.replace('For the role they have now', '').replace(/Getting ready for a future role: not said/, '').trim()) throw new Say('Tell us a little about your role or what you want to work on first. Even one box helps.');
 
-  const wanted = growing ? 6 : c.goalMode === 'specific' ? 6 : 10;
+  const wanted = growing ? 8 : c.goalMode === 'specific' ? 6 : 12;
   const system = growing
     ? `You help people who work in schools and other organisations plan their own development, using the 70:20:10 idea: most growth comes from doing (projects, stretch tasks, shadowing), some from other people (mentoring, coaching, feedback), and a little from courses and reading.
 ${house}
@@ -58,7 +57,7 @@ ${house}
 "why" is one or two sentences on why this goal suits them.
 Answer with JSON only: {"goals":[{"goal":"","why":"","time":"short-term","aligned":true}]}`;
   const r = await askJson(from, from, {
-    system, max: growing ? 6000 : 4000, temperature: 0.7,
+    system, max: growing ? 7000 : 4500, temperature: 0.7,
     prompt: `Give ${wanted} goal ideas.${growing || c.goalMode !== 'specific' ? ' Cover a wide range.' : ' Stay close to what they asked for.'}\n\nAbout them:\n${about || '(nothing typed)'}${papers ? `\n\nTheir documents:\n${papers}` : ''}`,
   });
   const goals = (Array.isArray(r.goals) ? r.goals : []).map((g: Row, i: number) => {

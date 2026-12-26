@@ -1,5 +1,4 @@
-import { Say } from './say';
-import type { Row } from './types';
+import { Say, type Row } from './say';
 
 /** What it needs from the app: the way to the AI service, the app's name, and who is asking. */
 type From = { env: { ASH_AI: { fetch: (url: string, init?: RequestInit) => Promise<Response> } }; app: { name: string } };

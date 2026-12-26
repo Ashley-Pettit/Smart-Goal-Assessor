@@ -1,5 +1,4 @@
-import { Say } from './say';
-import type { Row } from './types';
+import { Say, type Row } from './say';
 
 /** What a small app's server code gets with each question. Goes straight into askJson(from, from, …). */
 export interface From { env: { ASSETS: Fetcher; ASH_AI: Fetcher }; app: { name: string }; ip: string }
