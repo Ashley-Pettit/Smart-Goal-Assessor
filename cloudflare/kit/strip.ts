@@ -66,8 +66,9 @@ const beside = (b: Element) => {
 function nameButtons() {
   const look = () => {
     for (const b of document.querySelectorAll<HTMLButtonElement>('button:not([aria-label]),a[href]:not([aria-label]),[data-named]')) {
-      if (!b.dataset.named && ((b.textContent ?? '').trim() || b.title || b.getAttribute('aria-labelledby') || b.labels?.length || b.querySelector('img[alt]:not([alt=""]),svg title,[aria-label]'))) continue;
+      if (!b.dataset.named && (b.innerText.trim() || b.title || b.getAttribute('aria-labelledby') || b.labels?.length || b.querySelector('img[alt]:not([alt=""]),svg title,[aria-label]'))) continue;
       if (b.matches('[role=switch],[role=checkbox]')) { const words = beside(b); if (words && b.getAttribute('aria-label') !== words) { b.setAttribute('aria-label', words); b.dataset.named = '1'; } continue; }
+      const hidden = (b.textContent ?? '').trim(); if (hidden && !b.innerText.trim()) { b.setAttribute('aria-label', hidden.slice(0, 80)); continue; } // its words only show on a wider screen
       const icon = /\blucide-([a-z][a-z-]*?)-?\d*(?:\s|$)/.exec(b.querySelector('svg')?.getAttribute('class') ?? '')?.[1];
       const name = icon && (icons[icon] ?? icon[0].toUpperCase() + icon.slice(1).replace(/-/g, ' ')); if (!name || b.getAttribute('aria-label') === name) continue;
       b.setAttribute('aria-label', name); b.dataset.named = '1';

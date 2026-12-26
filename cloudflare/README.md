@@ -14,6 +14,12 @@ npm run deploy
 
 The version shown in the app matches the newest commit, so commit first.
 
+## Use your own web address
+
+1. Add the domain to your Cloudflare account.
+2. In the dashboard, open Workers & Pages, choose `smart-goals`, then Settings, Domains & Routes, Add, Custom domain.
+3. Add `"url": "https://your-address"` to `about.json` and publish, so shared links show the new address.
+
 ## What's here
 
 - `worker.ts`: the few questions the server answers. There is no database
@@ -27,4 +33,4 @@ The version shown in the app matches the newest commit, so commit first.
 Kept as secrets, never in the code. Add one with `npx wrangler secret put NAME` (add `--name ash-ai` for the shared ones).
 
 - ANTHROPIC_API_KEY on `ash-ai`: optional. Every app that uses AI then uses Claude instead of the free AI
-- RESEND_API_KEY on `ash-ai`: optional. Switches on email for every app
+- RESEND_API_KEY on `ash-ai`: optional. Switches on email for every app. To reach people other than you, also add MAIL_FROM: an address on a domain you have verified in Resend
