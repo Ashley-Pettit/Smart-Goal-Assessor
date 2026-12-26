@@ -42,8 +42,8 @@ const CriterionCard = ({ criterionKey, result, isLoading }: CriterionCardProps) 
                 className={cn(
                   "inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full",
                   result.passed
-                    ? "bg-success/20 text-success"
-                    : "bg-warning/20 text-warning"
+                    ? "bg-success/20 text-green-800"
+                    : "bg-warning/20 text-amber-800"
                 )}
               >
                 {result.passed ? (

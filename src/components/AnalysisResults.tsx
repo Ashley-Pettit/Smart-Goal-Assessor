@@ -97,7 +97,7 @@ const AnalysisResults = ({ analysis, isLoading, onReset, onSubmit, onUse }: Anal
                 variant="outline"
                 size="lg"
                 onClick={onReset}
-                className="flex-1"
+                className="sm:flex-1"
               >
                 <Pencil className="w-4 h-4" />
                 Edit My Goal
@@ -109,7 +109,7 @@ const AnalysisResults = ({ analysis, isLoading, onReset, onSubmit, onUse }: Anal
                 variant="hero"
                 size="lg"
                 onClick={onSubmit}
-                className="flex-1 animate-pulse-success"
+                className="sm:flex-1 animate-pulse-success"
               >
                 <Send className="w-4 h-4" />
                 Add to My Goals
@@ -119,7 +119,7 @@ const AnalysisResults = ({ analysis, isLoading, onReset, onSubmit, onUse }: Anal
                 variant="secondary"
                 size="lg"
                 disabled
-                className="flex-1"
+                className="sm:flex-1"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 Meet All Criteria to Add
