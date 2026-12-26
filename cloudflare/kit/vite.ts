@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
 
-export interface About { slug: string; name: string; title: string; description: string; theme: string; background?: string; url?: string; robots?: string; /** 'end' = a line under the app; or a corner such as 'top-right' for apps that fill the screen */ strip?: string }
+export interface About { slug: string; name: string; title: string; description: string; theme: string; background?: string; url?: string; robots?: string; /** 'end' = a line under the app; or a corner such as 'top-right' for apps that fill the screen; or 'none' if the app has its own */ strip?: string }
 const root = process.cwd(), home = join(root, 'cloudflare');
 export const about: About = JSON.parse(readFileSync(join(home, 'about.json'), 'utf8'));
 about.url ??= `https://${about.slug}.ashley-98e.workers.dev`;
@@ -33,7 +33,7 @@ export function kit(): Plugin {
     enforce: 'pre',
     config: () => ({ base: '/', define: { __APP_VERSION__: JSON.stringify(version), __BUILD_VERSION__: JSON.stringify(version), __APP_NAME__: JSON.stringify(about.name) } }),
     resolveId: id => (id === '/@strip' || id === 'virtual:strip' ? '\0strip' : null),
-    load: id => (id === '\0strip' ? `import { strip } from ${JSON.stringify(join(home, 'kit/strip.ts'))}; addEventListener('vite:preloadError', e => { try { if (Date.now() - (Number(sessionStorage.getItem('refreshed')) || 0) < 20000) return; sessionStorage.setItem('refreshed', String(Date.now())); e.preventDefault(); location.reload(); } catch {} }); /* a newer version replaced this page's files: load it once */ const go = () => strip(${JSON.stringify(about.strip ?? 'end')}); if (document.readyState === 'complete') setTimeout(go, 60); else addEventListener('load', () => setTimeout(go, 60));` : null),
+    load: id => (id === '\0strip' ? `import { openAtTop, strip } from ${JSON.stringify(join(home, 'kit/strip.ts'))}; openAtTop(); addEventListener('vite:preloadError', e => { try { if (Date.now() - (Number(sessionStorage.getItem('refreshed')) || 0) < 20000) return; sessionStorage.setItem('refreshed', String(Date.now())); e.preventDefault(); location.reload(); } catch {} }); /* a newer version replaced this page's files: load it once */ const go = () => strip(${JSON.stringify(about.strip ?? 'end')}); if (document.readyState === 'complete') setTimeout(go, 60); else addEventListener('load', () => setTimeout(go, 60));` : null),
     transform(code, id) {
       if (id.includes('node_modules') || !/\/src\/.*\.[jt]sx?(\?|$)/.test(id)) return;
       // the app's backend is wherever the app itself is
