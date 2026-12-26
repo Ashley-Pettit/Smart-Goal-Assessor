@@ -10,11 +10,11 @@ const BusinessCase = () => {
     <div className="min-h-screen bg-background">
       {/* Accent bar */}
       <div className="h-1.5 flex">
-        <div className="flex-1 bg-bce-cyan" />
-        <div className="flex-1 bg-bce-purple" />
-        <div className="flex-1 bg-bce-green" />
-        <div className="flex-1 bg-bce-coral" />
-        <div className="flex-1 bg-bce-yellow" />
+        <div className="flex-1 bg-brand-cyan" />
+        <div className="flex-1 bg-brand-purple" />
+        <div className="flex-1 bg-brand-green" />
+        <div className="flex-1 bg-brand-coral" />
+        <div className="flex-1 bg-brand-yellow" />
       </div>
 
       <main className="container mx-auto px-4 py-10">
@@ -42,9 +42,9 @@ const BusinessCase = () => {
 
           {/* Executive Summary */}
           <Section
-            icon={<FileText className="w-6 h-6 text-bce-cyan" />}
+            icon={<FileText className="w-6 h-6 text-brand-cyan" />}
             title="Executive Summary"
-            color="border-bce-cyan"
+            color="border-brand-cyan"
           >
             <p>
               The <strong>SMART Goal Assistant</strong> is an AI-powered internal tool designed to improve the quality, consistency, and effectiveness of employee goal-setting across the organisation. 
@@ -58,9 +58,9 @@ const BusinessCase = () => {
 
           {/* Problem Statement */}
           <Section
-            icon={<AlertTriangle className="w-6 h-6 text-bce-coral" />}
+            icon={<AlertTriangle className="w-6 h-6 text-brand-coral" />}
             title="Problem Statement & Work Request"
-            color="border-bce-coral"
+            color="border-brand-coral"
           >
             <div className="space-y-4">
               <div>
@@ -92,9 +92,9 @@ const BusinessCase = () => {
 
           {/* POACB */}
           <Section
-            icon={<Compass className="w-6 h-6 text-bce-purple" />}
+            icon={<Compass className="w-6 h-6 text-brand-purple" />}
             title="POACB Analysis"
-            color="border-bce-purple"
+            color="border-brand-purple"
           >
             <div className="grid gap-4">
               <POACBItem
@@ -127,9 +127,9 @@ const BusinessCase = () => {
 
           {/* Beneficiaries */}
           <Section
-            icon={<Users className="w-6 h-6 text-bce-green" />}
+            icon={<Users className="w-6 h-6 text-brand-green" />}
             title="Beneficiaries & Benefit Types"
-            color="border-bce-green"
+            color="border-brand-green"
           >
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -143,27 +143,27 @@ const BusinessCase = () => {
                 <tbody className="text-muted-foreground">
                   <tr className="border-b border-border/50">
                     <td className="py-3 pr-4 font-medium text-foreground">Employees</td>
-                    <td className="py-3 pr-4"><span className="bg-bce-green/15 text-bce-green px-2 py-0.5 rounded text-xs font-medium">Productivity</span></td>
+                    <td className="py-3 pr-4"><span className="bg-brand-green/15 text-brand-green px-2 py-0.5 rounded text-xs font-medium">Productivity</span></td>
                     <td className="py-3">Faster, more confident goal-writing with real-time AI guidance. Less back-and-forth with managers.</td>
                   </tr>
                   <tr className="border-b border-border/50">
                     <td className="py-3 pr-4 font-medium text-foreground">Managers</td>
-                    <td className="py-3 pr-4"><span className="bg-bce-cyan/15 text-bce-cyan px-2 py-0.5 rounded text-xs font-medium">Efficiency</span></td>
+                    <td className="py-3 pr-4"><span className="bg-brand-cyan/15 text-brand-cyan px-2 py-0.5 rounded text-xs font-medium">Efficiency</span></td>
                     <td className="py-3">Reduced time spent reviewing and coaching on goal quality. Goals arrive pre-validated against SMART criteria.</td>
                   </tr>
                   <tr className="border-b border-border/50">
                     <td className="py-3 pr-4 font-medium text-foreground">HR / People Team</td>
-                    <td className="py-3 pr-4"><span className="bg-bce-purple/15 text-bce-purple px-2 py-0.5 rounded text-xs font-medium">Quality</span></td>
+                    <td className="py-3 pr-4"><span className="bg-brand-purple/15 text-brand-purple px-2 py-0.5 rounded text-xs font-medium">Quality</span></td>
                     <td className="py-3">Consistent goal quality across the organisation. Scalable support without additional headcount.</td>
                   </tr>
                   <tr className="border-b border-border/50">
                     <td className="py-3 pr-4 font-medium text-foreground">Senior Leadership</td>
-                    <td className="py-3 pr-4"><span className="bg-bce-coral/15 text-bce-coral px-2 py-0.5 rounded text-xs font-medium">Strategic</span></td>
+                    <td className="py-3 pr-4"><span className="bg-brand-coral/15 text-brand-coral px-2 py-0.5 rounded text-xs font-medium">Strategic</span></td>
                     <td className="py-3">Better alignment of individual goals to organisational strategy. Improved performance culture.</td>
                   </tr>
                   <tr>
                     <td className="py-3 pr-4 font-medium text-foreground">Organisation</td>
-                    <td className="py-3 pr-4"><span className="bg-bce-yellow/15 text-bce-yellow px-2 py-0.5 rounded text-xs font-medium">Cultural</span></td>
+                    <td className="py-3 pr-4"><span className="bg-brand-yellow/15 text-brand-yellow px-2 py-0.5 rounded text-xs font-medium">Cultural</span></td>
                     <td className="py-3">Reinforces a culture of clarity, accountability, and continuous improvement.</td>
                   </tr>
                 </tbody>
@@ -173,29 +173,29 @@ const BusinessCase = () => {
 
           {/* Strategic Pillar Alignment */}
           <Section
-            icon={<Building2 className="w-6 h-6 text-bce-yellow" />}
+            icon={<Building2 className="w-6 h-6 text-brand-yellow" />}
             title="Strategic Pillar Alignment"
-            color="border-bce-yellow"
+            color="border-brand-yellow"
           >
             <p className="mb-4">The SMART Goal Assistant directly supports the following strategic pillars:</p>
             <div className="grid md:grid-cols-2 gap-4">
               <PillarCard
-                icon={<TrendingUp className="w-5 h-5 text-bce-cyan" />}
+                icon={<TrendingUp className="w-5 h-5 text-brand-cyan" />}
                 title="Performance Excellence"
                 description="Drives higher quality goals that translate into measurable outcomes, lifting individual and team performance."
               />
               <PillarCard
-                icon={<Users className="w-5 h-5 text-bce-green" />}
+                icon={<Users className="w-5 h-5 text-brand-green" />}
                 title="People & Capability"
                 description="Empowers employees with self-service tools for professional growth. Supports development goal-setting alongside performance goals."
               />
               <PillarCard
-                icon={<Lightbulb className="w-5 h-5 text-bce-purple" />}
+                icon={<Lightbulb className="w-5 h-5 text-brand-purple" />}
                 title="Innovation & Digital Transformation"
                 description="Demonstrates responsible AI adoption for internal productivity. A practical example of technology enhancing everyday work processes."
               />
               <PillarCard
-                icon={<Target className="w-5 h-5 text-bce-coral" />}
+                icon={<Target className="w-5 h-5 text-brand-coral" />}
                 title="Operational Efficiency"
                 description="Reduces time and effort in goal-setting cycles. Scales coaching capability without additional resourcing."
               />
@@ -204,14 +204,14 @@ const BusinessCase = () => {
 
           {/* Compliance, Funding, Timeline */}
           <Section
-            icon={<Shield className="w-6 h-6 text-bce-cyan" />}
+            icon={<Shield className="w-6 h-6 text-brand-cyan" />}
             title="Compliance, Funding & Timeline"
-            color="border-bce-cyan"
+            color="border-brand-cyan"
           >
             <div className="space-y-6">
               <div>
                 <h3 className="font-semibold text-foreground flex items-center gap-2 mb-2">
-                  <Shield className="w-4 h-4 text-bce-green" /> Compliance & Data Privacy
+                  <Shield className="w-4 h-4 text-brand-green" /> Compliance & Data Privacy
                 </h3>
                 <ul className="list-disc list-inside space-y-1 text-muted-foreground">
                   <li>No personally identifiable information (PII) is stored or processed</li>
@@ -226,7 +226,7 @@ const BusinessCase = () => {
 
               <div>
                 <h3 className="font-semibold text-foreground flex items-center gap-2 mb-2">
-                  <DollarSign className="w-4 h-4 text-bce-yellow" /> Funding & Cost Estimate
+                  <DollarSign className="w-4 h-4 text-brand-yellow" /> Funding & Cost Estimate
                 </h3>
                 <div className="bg-muted/50 rounded-lg p-4 space-y-2 text-sm">
                   <div className="grid grid-cols-2 gap-2">
@@ -239,7 +239,7 @@ const BusinessCase = () => {
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <span className="text-muted-foreground">AI API costs</span>
-                    <span className="text-foreground font-medium">Usage-based; estimated $X–$X/month at scale</span>
+                    <span className="text-foreground font-medium">Usage-based; depends on how many people use it</span>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <span className="text-muted-foreground">Maintenance</span>
@@ -255,7 +255,7 @@ const BusinessCase = () => {
 
               <div>
                 <h3 className="font-semibold text-foreground flex items-center gap-2 mb-2">
-                  <Clock className="w-4 h-4 text-bce-coral" /> Timeline
+                  <Clock className="w-4 h-4 text-brand-coral" /> Timeline
                 </h3>
                 <div className="space-y-3">
                   <TimelineItem phase="Phase 1" title="Prototype & Validation" duration="Completed" status="done" />
@@ -321,8 +321,8 @@ const PillarCard = ({ icon, title, description }: { icon: React.ReactNode; title
 
 const TimelineItem = ({ phase, title, duration, status }: { phase: string; title: string; duration: string; status: "done" | "next" | "future" }) => {
   const colors = {
-    done: "bg-bce-green/15 text-bce-green border-bce-green/30",
-    next: "bg-bce-cyan/15 text-bce-cyan border-bce-cyan/30",
+    done: "bg-brand-green/15 text-brand-green border-brand-green/30",
+    next: "bg-brand-cyan/15 text-brand-cyan border-brand-cyan/30",
     future: "bg-muted text-muted-foreground border-border",
   };
   return (

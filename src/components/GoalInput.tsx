@@ -20,11 +20,15 @@ const GoalInput = ({ onAnalyze, isLoading, disabled, initialGoal = "" }: GoalInp
     }
   };
 
-  const placeholders = [
-    "I want to improve my grades this semester...",
-    "I will read more books...",
-    "I want to get better at math...",
-  ];
+  // chosen once, so it doesn't change while typing
+  const [placeholder] = useState(() => {
+    const placeholders = [
+      "I want to improve my grades this semester...",
+      "I will read more books...",
+      "I want to get better at maths...",
+    ];
+    return placeholders[Math.floor(Math.random() * placeholders.length)];
+  });
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
@@ -36,7 +40,8 @@ const GoalInput = ({ onAnalyze, isLoading, disabled, initialGoal = "" }: GoalInp
           id="goal"
           value={goal}
           onChange={(e) => setGoal(e.target.value)}
-          placeholder={placeholders[Math.floor(Math.random() * placeholders.length)]}
+          placeholder={placeholder}
+          maxLength={2000}
           className="min-h-32 resize-none text-base"
           disabled={isLoading || disabled}
         />
@@ -54,12 +59,12 @@ const GoalInput = ({ onAnalyze, isLoading, disabled, initialGoal = "" }: GoalInp
         {isLoading ? (
           <>
             <Loader2 className="w-5 h-5 animate-spin" />
-            Analyzing your goal...
+            Analysing your goal...
           </>
         ) : (
           <>
             <Sparkles className="w-5 h-5" />
-            Analyze My Goal
+            Analyse My Goal
           </>
         )}
       </Button>

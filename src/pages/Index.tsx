@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { ask } from "@/lib/api";
 import { toast } from "@/hooks/use-toast";
 import GoalInput from "@/components/GoalInput";
 import AnalysisResults from "@/components/AnalysisResults";
@@ -9,6 +9,16 @@ import GoalIdeasTab from "@/components/GoalIdeasTab";
 import { SmartAnalysis, CriterionKey, CRITERIA_INFO } from "@/types/smart-goal";
 import { Info, X } from "lucide-react";
 
+/** Finished goals are kept in this browser only. */
+const kept = (): string[] => {
+  try {
+    const list = JSON.parse(localStorage.getItem("my-goals") ?? "[]");
+    return Array.isArray(list) ? list.filter((g) => typeof g === "string") : [];
+  } catch {
+    return [];
+  }
+};
+
 const Index = () => {
   const [showBanner, setShowBanner] = useState(true);
   const [showAssistant, setShowAssistant] = useState(false);
@@ -17,32 +27,16 @@ const Index = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const [submittedGoal, setSubmittedGoal] = useState("");
-  const [submittedGoals, setSubmittedGoals] = useState<string[]>([]);
+  const [submittedGoals, setSubmittedGoals] = useState<string[]>(kept);
   const analyzeGoal = async (goalText: string) => {
     setGoal(goalText);
     setIsLoading(true);
     setAnalysis(null);
     try {
-      const {
-        data,
-        error
-      } = await supabase.functions.invoke("analyze-goal", {
-        body: {
-          goal: goalText
-        }
-      });
-      if (error) {
-        console.error("Function error:", error);
-        throw new Error(error.message || "Failed to analyze goal");
-      }
-      if (data.error) {
-        throw new Error(data.error);
-      }
-      setAnalysis(data);
+      setAnalysis(await ask<SmartAnalysis>("analyze-goal", { goal: goalText }));
     } catch (error) {
-      console.error("Analysis error:", error);
       toast({
-        title: "Analysis Failed",
+        title: "Your goal wasn't checked",
         description: error instanceof Error ? error.message : "Please try again",
         variant: "destructive"
       });
@@ -55,8 +49,16 @@ const Index = () => {
   };
   const handleSubmit = () => {
     setSubmittedGoal(goal);
-    setSubmittedGoals((prev) => [goal, ...prev]);
+    keep([goal, ...submittedGoals]);
     setShowSuccess(true);
+  };
+  const keep = (goals: string[]) => {
+    setSubmittedGoals(goals);
+    try {
+      localStorage.setItem("my-goals", JSON.stringify(goals));
+    } catch {
+      /* kept until the page is closed */
+    }
   };
   const handleCloseSuccess = () => {
     setShowSuccess(false);
@@ -74,11 +76,11 @@ const Index = () => {
       <header className="relative overflow-hidden">
         {/* Colorful accent bar */}
         <div className="h-1.5 flex">
-          <div className="flex-1 bg-bce-cyan" />
-          <div className="flex-1 bg-bce-purple" />
-          <div className="flex-1 bg-bce-green" />
-          <div className="flex-1 bg-bce-coral" />
-          <div className="flex-1 bg-bce-yellow" />
+          <div className="flex-1 bg-brand-cyan" />
+          <div className="flex-1 bg-brand-purple" />
+          <div className="flex-1 bg-brand-green" />
+          <div className="flex-1 bg-brand-coral" />
+          <div className="flex-1 bg-brand-yellow" />
         </div>
 
         {/* Prototype Warning Banner */}
@@ -113,8 +115,8 @@ const Index = () => {
               {/* SMART Info Pills */}
               <div className="flex flex-wrap justify-center gap-2">
                 {criteriaKeys.map((key, index) => {
-                  const colors = ['bg-bce-cyan/20 text-bce-navy border-bce-cyan/40', 'bg-bce-purple/15 text-bce-purple border-bce-purple/30', 'bg-bce-green/15 text-bce-green border-bce-green/30', 'bg-bce-coral/15 text-bce-coral border-bce-coral/30', 'bg-bce-yellow/20 text-bce-navy border-bce-yellow/40'];
-                  const bgColors = ['bg-bce-cyan', 'bg-bce-purple', 'bg-bce-green', 'bg-bce-coral', 'bg-bce-yellow'];
+                  const colors = ['bg-brand-cyan/20 text-brand-navy border-brand-cyan/40', 'bg-brand-purple/15 text-brand-purple border-brand-purple/30', 'bg-brand-green/15 text-brand-green border-brand-green/30', 'bg-brand-coral/15 text-brand-coral border-brand-coral/30', 'bg-brand-yellow/20 text-brand-navy border-brand-yellow/40'];
+                  const bgColors = ['bg-brand-cyan', 'bg-brand-purple', 'bg-brand-green', 'bg-brand-coral', 'bg-brand-yellow'];
                   return (
                     <div key={key} className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-sm font-medium ${colors[index]}`}>
                       <span className={`w-6 h-6 ${bgColors[index]} rounded-full flex items-center justify-center text-xs font-bold text-white`}>
@@ -127,7 +129,7 @@ const Index = () => {
               </div>
 
               {/* Main Card */}
-              <div className="bg-card rounded-2xl p-6 md:p-8 card-shadow border-t-4 border-t-bce-cyan">
+              <div className="bg-card rounded-2xl p-6 md:p-8 card-shadow border-t-4 border-t-brand-cyan">
                 <button
                   onClick={handleBackToIdeas}
                   className="text-sm text-muted-foreground hover:text-foreground mb-4 flex items-center gap-1 transition-colors"
@@ -137,21 +139,21 @@ const Index = () => {
                 {!analysis ? (
                   <GoalInput onAnalyze={analyzeGoal} isLoading={isLoading} initialGoal={goal} />
                 ) : (
-                  <AnalysisResults analysis={analysis} isLoading={isLoading} onReset={handleEditGoal} onSubmit={handleSubmit} />
+                  <AnalysisResults analysis={analysis} isLoading={isLoading} onReset={handleEditGoal} onSubmit={handleSubmit} onUse={(better) => { setGoal(better); setAnalysis(null); }} />
                 )}
               </div>
 
               {/* Submitted Goals History */}
-              <SubmittedGoalsList goals={submittedGoals} />
+              <SubmittedGoalsList goals={submittedGoals} onRemove={(at) => keep(submittedGoals.filter((_, i) => i !== at))} />
 
               {/* Info Section */}
               {!analysis && (
-                <div className="flex items-start gap-3 p-4 bg-bce-cyan/10 border border-bce-cyan/30 rounded-xl">
+                <div className="flex items-start gap-3 p-4 bg-brand-cyan/10 border border-brand-cyan/30 rounded-xl">
                   <Info className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                   <div className="text-sm text-muted-foreground">
                     <p className="font-medium text-foreground mb-1">What makes a SMART goal?</p>
                     <p>
-                      SMART goals are <strong className="text-bce-cyan">Specific</strong> (clear and defined), <strong className="text-bce-purple">Measurable</strong> (trackable), <strong className="text-bce-green">Achievable</strong> (realistic), <strong className="text-bce-coral">Relevant</strong> (meaningful), and <strong className="text-bce-yellow">Time-bound</strong> (has a deadline). 
+                      SMART goals are <strong className="text-brand-cyan">Specific</strong> (clear and defined), <strong className="text-brand-purple">Measurable</strong> (trackable), <strong className="text-brand-green">Achievable</strong> (realistic), <strong className="text-brand-coral">Relevant</strong> (meaningful), and <strong className="text-brand-yellow">Time-bound</strong> (has a deadline). 
                       This framework helps you create goals you can actually accomplish.
                     </p>
                   </div>
@@ -159,7 +161,7 @@ const Index = () => {
               )}
             </div>
           ) : (
-            <div className="bg-card rounded-2xl p-6 md:p-8 card-shadow border-t-4 border-t-bce-green animate-fade-in">
+            <div className="bg-card rounded-2xl p-6 md:p-8 card-shadow border-t-4 border-t-brand-green animate-fade-in">
               <GoalIdeasTab onOpenAssistant={() => setShowAssistant(true)} />
             </div>
           )}

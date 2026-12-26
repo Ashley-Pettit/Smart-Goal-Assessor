@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { toast } from "@/hooks/use-toast";
+import { fileToText } from "@/lib/fileText";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { DevelopmentContext, UploadedDocument } from "@/types/goal-ideas";
 import { Upload, FileText, X, Sparkles, Loader2, ArrowLeft, Info, Play } from "lucide-react";
@@ -44,7 +46,13 @@ const DevelopmentGoalForm = ({
     if (!files) return;
     
     for (const file of Array.from(files)) {
-      const content = await file.text();
+      let content: string;
+      try {
+        content = await fileToText(file);
+      } catch (err) {
+        toast({ title: "Couldn't add that file", description: err instanceof Error ? err.message : undefined, variant: "destructive" });
+        continue;
+      }
       const doc: UploadedDocument = {
         id: crypto.randomUUID(),
         name: file.name,
@@ -67,14 +75,15 @@ const DevelopmentGoalForm = ({
       <div className="flex items-center gap-3">
         <button
           onClick={onBack}
+          aria-label="Back"
           className="p-2 rounded-full hover:bg-muted transition-colors"
         >
           <ArrowLeft className="w-5 h-5 text-muted-foreground" />
         </button>
         <div>
           <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
-            <span className="w-8 h-8 rounded-full bg-bce-green/15 flex items-center justify-center">
-              <span className="text-bce-green text-sm font-bold">D</span>
+            <span className="w-8 h-8 rounded-full bg-brand-green/15 flex items-center justify-center">
+              <span className="text-brand-green text-sm font-bold">D</span>
             </span>
             Development Goal Ideas
           </h2>
@@ -138,7 +147,7 @@ const DevelopmentGoalForm = ({
         </p>
         <div
           className={`border-2 border-dashed rounded-xl p-6 text-center transition-colors ${
-            dragActive ? "border-bce-green bg-bce-green/5" : "border-border"
+            dragActive ? "border-brand-green bg-brand-green/5" : "border-border"
           }`}
           onDragOver={(e) => { e.preventDefault(); setDragActive(true); }}
           onDragLeave={() => setDragActive(false)}
@@ -149,15 +158,17 @@ const DevelopmentGoalForm = ({
             Drag and drop files here, or
           </p>
           <label className="cursor-pointer">
-            <span className="text-sm font-medium text-bce-green hover:underline">
+            <span className="text-sm font-medium text-brand-green hover:underline">
               browse files
             </span>
             <input
               type="file"
               multiple
-              className="hidden"
-              onChange={(e) => handleFileUpload(e.target.files)}
-              accept=".txt,.pdf,.doc,.docx,.md"
+              className="sr-only"
+              onChange={(e) => {
+                void handleFileUpload(e.target.files);
+              }}
+              accept=".txt,.pdf,.docx,.xlsx,.md"
             />
           </label>
         </div>
@@ -170,6 +181,7 @@ const DevelopmentGoalForm = ({
                 <span className="text-sm flex-1 truncate">{doc.name}</span>
                 <button
                   onClick={() => onDocumentRemove(doc.id)}
+                  aria-label={`Remove ${doc.name}`}
                   className="p-1 hover:bg-destructive/10 rounded"
                 >
                   <X className="w-4 h-4 text-destructive" />
@@ -221,14 +233,14 @@ const DevelopmentGoalForm = ({
       </div>
 
       {/* 70:20:10 Model Info */}
-      <div className="flex items-start gap-3 p-4 bg-bce-green/10 border border-bce-green/30 rounded-xl">
-        <Info className="w-5 h-5 text-bce-green flex-shrink-0 mt-0.5" />
+      <div className="flex items-start gap-3 p-4 bg-brand-green/10 border border-brand-green/30 rounded-xl">
+        <Info className="w-5 h-5 text-brand-green flex-shrink-0 mt-0.5" />
         <div className="text-sm text-muted-foreground">
           <p className="font-medium text-foreground mb-1">The 70:20:10 Learning Model</p>
           <p>
-            Development is most effective when it combines <strong className="text-bce-green">70%</strong> on-the-job experiences (projects, challenges, shadowing), 
-            <strong className="text-bce-purple"> 20%</strong> learning from others (mentoring, coaching, feedback), and 
-            <strong className="text-bce-cyan"> 10%</strong> formal learning (courses, reading). 
+            Development is most effective when it combines <strong className="text-brand-green">70%</strong> on-the-job experiences (projects, challenges, shadowing), 
+            <strong className="text-brand-purple"> 20%</strong> learning from others (mentoring, coaching, feedback), and 
+            <strong className="text-brand-cyan"> 10%</strong> formal learning (courses, reading). 
             We'll suggest goals that incorporate these approaches.
           </p>
         </div>

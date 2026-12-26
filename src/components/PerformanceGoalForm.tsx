@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { toast } from "@/hooks/use-toast";
+import { fileToText } from "@/lib/fileText";
 import { PerformanceContext, PerformanceGoalMode, UploadedDocument } from "@/types/goal-ideas";
 import { Upload, FileText, X, Sparkles, Loader2, ArrowLeft, Play, Target, Lightbulb } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -42,7 +44,13 @@ const PerformanceGoalForm = ({
     if (!files) return;
     
     for (const file of Array.from(files)) {
-      const content = await file.text();
+      let content: string;
+      try {
+        content = await fileToText(file);
+      } catch (err) {
+        toast({ title: "Couldn't add that file", description: err instanceof Error ? err.message : undefined, variant: "destructive" });
+        continue;
+      }
       const doc: UploadedDocument = {
         id: crypto.randomUUID(),
         name: file.name,
@@ -69,14 +77,15 @@ const PerformanceGoalForm = ({
       <div className="flex items-center gap-3">
         <button
           onClick={onBack}
+          aria-label="Back"
           className="p-2 rounded-full hover:bg-muted transition-colors"
         >
           <ArrowLeft className="w-5 h-5 text-muted-foreground" />
         </button>
         <div>
           <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
-            <span className="w-8 h-8 rounded-full bg-bce-purple/15 flex items-center justify-center">
-              <span className="text-bce-purple text-sm font-bold">P</span>
+            <span className="w-8 h-8 rounded-full bg-brand-purple/15 flex items-center justify-center">
+              <span className="text-brand-purple text-sm font-bold">P</span>
             </span>
             Performance Goal Ideas
           </h2>
@@ -95,12 +104,12 @@ const PerformanceGoalForm = ({
             className={cn(
               "p-4 rounded-xl border-2 text-left transition-all",
               context.goalMode === 'specific'
-                ? "border-bce-purple bg-bce-purple/5 shadow-sm"
-                : "border-border hover:border-bce-purple/40"
+                ? "border-brand-purple bg-brand-purple/5 shadow-sm"
+                : "border-border hover:border-brand-purple/40"
             )}
           >
             <div className="flex items-center gap-2 mb-1">
-              <Target className="w-5 h-5 text-bce-purple" />
+              <Target className="w-5 h-5 text-brand-purple" />
               <span className="font-semibold text-foreground">Specific Goal</span>
             </div>
             <p className="text-xs text-muted-foreground">
@@ -112,12 +121,12 @@ const PerformanceGoalForm = ({
             className={cn(
               "p-4 rounded-xl border-2 text-left transition-all",
               context.goalMode === 'broad'
-                ? "border-bce-purple bg-bce-purple/5 shadow-sm"
-                : "border-border hover:border-bce-purple/40"
+                ? "border-brand-purple bg-brand-purple/5 shadow-sm"
+                : "border-border hover:border-brand-purple/40"
             )}
           >
             <div className="flex items-center gap-2 mb-1">
-              <Lightbulb className="w-5 h-5 text-bce-purple" />
+              <Lightbulb className="w-5 h-5 text-brand-purple" />
               <span className="font-semibold text-foreground">Lots of Ideas</span>
             </div>
             <p className="text-xs text-muted-foreground">
@@ -145,7 +154,7 @@ const PerformanceGoalForm = ({
         </p>
         <div
           className={`border-2 border-dashed rounded-xl p-6 text-center transition-colors ${
-            dragActive ? "border-bce-purple bg-bce-purple/5" : "border-border"
+            dragActive ? "border-brand-purple bg-brand-purple/5" : "border-border"
           }`}
           onDragOver={(e) => { e.preventDefault(); setDragActive(true); }}
           onDragLeave={() => setDragActive(false)}
@@ -156,15 +165,17 @@ const PerformanceGoalForm = ({
             Drag and drop files here, or
           </p>
           <label className="cursor-pointer">
-            <span className="text-sm font-medium text-bce-purple hover:underline">
+            <span className="text-sm font-medium text-brand-purple hover:underline">
               browse files
             </span>
             <input
               type="file"
               multiple
-              className="hidden"
-              onChange={(e) => handleFileUpload(e.target.files)}
-              accept=".txt,.pdf,.doc,.docx,.md"
+              className="sr-only"
+              onChange={(e) => {
+                void handleFileUpload(e.target.files);
+              }}
+              accept=".txt,.pdf,.docx,.xlsx,.md"
             />
           </label>
         </div>
@@ -177,6 +188,7 @@ const PerformanceGoalForm = ({
                 <span className="text-sm flex-1 truncate">{doc.name}</span>
                 <button
                   onClick={() => onDocumentRemove(doc.id)}
+                  aria-label={`Remove ${doc.name}`}
                   className="p-1 hover:bg-destructive/10 rounded"
                 >
                   <X className="w-4 h-4 text-destructive" />

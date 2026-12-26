@@ -1,7 +1,8 @@
 import { GeneratedGoal, GoalType } from "@/types/goal-ideas";
-import { CheckCircle2, AlertCircle, Target, TrendingUp, Lightbulb, RefreshCw, ArrowRightLeft, Clock, Calendar, CalendarDays } from "lucide-react";
+import { Copy, Target, TrendingUp, RefreshCw, ArrowRightLeft, Clock, Calendar, CalendarDays } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { copyText } from "@/lib/copy";
 
 interface GeneratedGoalsListProps {
   goals: GeneratedGoal[];
@@ -11,12 +12,18 @@ interface GeneratedGoalsListProps {
   onSwitchType: (type: GoalType) => void;
 }
 
+// written out in full, so the styles are there to use
+const colours = {
+  purple: { circle: "bg-brand-purple/15", text: "text-brand-purple", card: "border-brand-purple/30", fill: "bg-brand-purple/5" },
+  navy: { circle: "bg-brand-navy/15", text: "text-brand-navy", card: "border-brand-navy/30", fill: "bg-brand-navy/5" },
+  green: { circle: "bg-brand-green/15", text: "text-brand-green", card: "border-brand-green/30", fill: "bg-brand-green/5" },
+};
+
 const GeneratedGoalsList = ({ goals, goalType, onReset, onRegenerate, onSwitchType }: GeneratedGoalsListProps) => {
-  const typeColor = goalType === 'performance' ? 'bce-purple' : 'bce-green';
+  const typeColor = goalType === 'performance' ? colours.purple : colours.green;
   const TypeIcon = goalType === 'performance' ? Target : TrendingUp;
   const alternateType = goalType === 'performance' ? 'development' : 'performance';
   const alternateLabel = goalType === 'performance' ? 'Development' : 'Performance';
-  const isPerformance = goalType === 'performance';
 
   // Helper to render rationale with structured formatting
   const renderRationale = (rationale: string) => {
@@ -58,9 +65,6 @@ const GeneratedGoalsList = ({ goals, goalType, onReset, onRegenerate, onSwitchTy
         }
         const considerText = trimmed.substring(considerIdx);
         
-        if (whyLines.length > 0 && !foundActions) {
-          // We'll add why text at the bottom
-        }
         foundActions = true;
         elements.push(
           <p key={`actions-header-${elements.length}`} className="font-bold underline text-foreground mt-3 mb-1">
@@ -127,13 +131,10 @@ const GeneratedGoalsList = ({ goals, goalType, onReset, onRegenerate, onSwitchTy
   };
 
   const timeCategoryConfig = [
-    { key: 'long-term' as const, label: 'Suggested Long Term Goals', icon: CalendarDays, color: 'bce-purple', description: 'Strategic goals spanning a full year or more' },
-    { key: 'medium-term' as const, label: 'Suggested Medium Term Goals', icon: Calendar, color: 'bce-blue', description: 'Project-based goals spanning 1-2 terms' },
-    { key: 'short-term' as const, label: 'Suggested Short Term Goals', icon: Clock, color: 'bce-green', description: 'Quick wins achievable within a term' },
+    { key: 'long-term' as const, label: 'Suggested Long Term Goals', icon: CalendarDays, color: colours.purple, description: 'Strategic goals spanning a full year or more' },
+    { key: 'medium-term' as const, label: 'Suggested Medium Term Goals', icon: Calendar, color: colours.navy, description: 'Project-based goals spanning 1-2 terms' },
+    { key: 'short-term' as const, label: 'Suggested Short Term Goals', icon: Clock, color: colours.green, description: 'Quick wins achievable within a term' },
   ];
-
-  const alignedGoals = goals.filter(g => g.alignedWithDirection);
-  const exploratoryGoals = goals.filter(g => !g.alignedWithDirection);
 
   const renderGoalCard = (goal: GeneratedGoal, borderColor: string, bgColor: string) => (
     <div
@@ -143,17 +144,23 @@ const GeneratedGoalsList = ({ goals, goalType, onReset, onRegenerate, onSwitchTy
         borderColor, bgColor
       )}
     >
-      <p className="text-foreground font-medium mb-2">{goal.goal}</p>
+      <div className="flex items-start gap-2 mb-2">
+        <p className="flex-1 min-w-0 text-foreground font-medium">{goal.goal}</p>
+        <button onClick={() => copyText(goal.goal, "Goal copied")} aria-label="Copy goal" className="p-1.5 -mr-1 -mt-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+          <Copy className="w-4 h-4" />
+        </button>
+      </div>
+      {!goal.alignedWithDirection && <p className="text-xs font-medium text-muted-foreground mb-2">An extra idea worth a look</p>}
       <div className="text-sm text-muted-foreground">{renderRationale(goal.rationale)}</div>
     </div>
   );
 
   return (
     <div className="space-y-6 animate-fade-up">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className={`w-10 h-10 rounded-full bg-${typeColor}/15 flex items-center justify-center`}>
-            <TypeIcon className={`w-5 h-5 text-${typeColor}`} />
+          <div className={cn("w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0", typeColor.circle)}>
+            <TypeIcon className={cn("w-5 h-5", typeColor.text)} />
           </div>
           <div>
             <h2 className="text-xl font-semibold text-foreground">
@@ -176,7 +183,7 @@ const GeneratedGoalsList = ({ goals, goalType, onReset, onRegenerate, onSwitchTy
         return (
           <div key={key} className="space-y-3">
             <div className="flex items-center gap-2">
-              <Icon className={`w-5 h-5 text-${color}`} />
+              <Icon className={cn("w-5 h-5 flex-shrink-0", color.text)} />
               <div>
                 <span className="text-sm font-semibold text-foreground">{label} ({categoryGoals.length})</span>
                 <p className="text-xs text-muted-foreground">{description}</p>
@@ -186,8 +193,8 @@ const GeneratedGoalsList = ({ goals, goalType, onReset, onRegenerate, onSwitchTy
               {categoryGoals.map((goal) =>
                 renderGoalCard(
                   goal,
-                  goal.alignedWithDirection ? `border-${color}/30` : "border-bce-yellow/30",
-                  goal.alignedWithDirection ? `bg-${color}/5` : "bg-bce-yellow/5"
+                  goal.alignedWithDirection ? color.card : "border-brand-yellow/30",
+                  goal.alignedWithDirection ? color.fill : "bg-brand-yellow/5"
                 )
               )}
             </div>

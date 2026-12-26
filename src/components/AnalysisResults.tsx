@@ -9,9 +9,11 @@ interface AnalysisResultsProps {
   isLoading: boolean;
   onReset: () => void;
   onSubmit: () => void;
+  /** puts the suggested wording in the box, ready to change */
+  onUse: (goal: string) => void;
 }
 
-const AnalysisResults = ({ analysis, isLoading, onReset, onSubmit }: AnalysisResultsProps) => {
+const AnalysisResults = ({ analysis, isLoading, onReset, onSubmit, onUse }: AnalysisResultsProps) => {
   const criteriaKeys: CriterionKey[] = ['specific', 'measurable', 'achievable', 'relevant', 'timeBound'];
   
   const passedCount = analysis
@@ -81,6 +83,10 @@ const AnalysisResults = ({ analysis, isLoading, onReset, onSubmit }: AnalysisRes
                 ✨ Suggested Improved Goal
               </h3>
               <p className="text-foreground/90 italic">"{analysis.improvedGoal}"</p>
+              <Button variant="outline" size="sm" className="mt-4" onClick={() => onUse(analysis.improvedGoal)}>
+                <Pencil className="w-4 h-4" />
+                Use This as My Goal
+              </Button>
             </div>
           )}
 
@@ -106,7 +112,7 @@ const AnalysisResults = ({ analysis, isLoading, onReset, onSubmit }: AnalysisRes
                 className="flex-1 animate-pulse-success"
               >
                 <Send className="w-4 h-4" />
-                Submit Goal
+                Add to My Goals
               </Button>
             ) : (
               <Button
@@ -116,7 +122,7 @@ const AnalysisResults = ({ analysis, isLoading, onReset, onSubmit }: AnalysisRes
                 className="flex-1"
               >
                 <CheckCircle2 className="w-4 h-4" />
-                Meet All Criteria to Submit
+                Meet All Criteria to Add
               </Button>
             )}
           </div>

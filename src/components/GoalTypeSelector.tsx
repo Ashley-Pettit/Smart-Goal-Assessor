@@ -23,16 +23,16 @@ const GoalTypeSelector = ({ onSelect }: GoalTypeSelectorProps) => {
           onClick={() => onSelect('performance')}
           className={cn(
             "group relative p-6 rounded-xl border-2 border-border bg-card",
-            "hover:border-bce-purple hover:shadow-lg transition-all duration-200",
+            "hover:border-brand-purple hover:shadow-lg transition-all duration-200",
             "text-left h-full"
           )}
         >
           <div className="flex flex-col items-start gap-3 h-full">
-            <div className="w-12 h-12 rounded-full bg-bce-purple/15 flex items-center justify-center flex-shrink-0">
-              <Target className="w-6 h-6 text-bce-purple" />
+            <div className="w-12 h-12 rounded-full bg-brand-purple/15 flex items-center justify-center flex-shrink-0">
+              <Target className="w-6 h-6 text-brand-purple" />
             </div>
             <div className="space-y-2">
-              <h3 className="text-lg font-semibold text-foreground group-hover:text-bce-purple transition-colors">
+              <h3 className="text-lg font-semibold text-foreground group-hover:text-brand-purple transition-colors">
                 Performance Goals
               </h3>
               <p className="text-sm text-muted-foreground">
@@ -46,16 +46,16 @@ const GoalTypeSelector = ({ onSelect }: GoalTypeSelectorProps) => {
           onClick={() => onSelect('development')}
           className={cn(
             "group relative p-6 rounded-xl border-2 border-border bg-card",
-            "hover:border-bce-green hover:shadow-lg transition-all duration-200",
+            "hover:border-brand-green hover:shadow-lg transition-all duration-200",
             "text-left h-full"
           )}
         >
           <div className="flex flex-col items-start gap-3 h-full">
-            <div className="w-12 h-12 rounded-full bg-bce-green/15 flex items-center justify-center flex-shrink-0">
-              <TrendingUp className="w-6 h-6 text-bce-green" />
+            <div className="w-12 h-12 rounded-full bg-brand-green/15 flex items-center justify-center flex-shrink-0">
+              <TrendingUp className="w-6 h-6 text-brand-green" />
             </div>
             <div className="space-y-2">
-              <h3 className="text-lg font-semibold text-foreground group-hover:text-bce-green transition-colors">
+              <h3 className="text-lg font-semibold text-foreground group-hover:text-brand-green transition-colors">
                 Development Goals
               </h3>
               <p className="text-sm text-muted-foreground">
@@ -69,16 +69,16 @@ const GoalTypeSelector = ({ onSelect }: GoalTypeSelectorProps) => {
           onClick={() => onSelect('assistant')}
           className={cn(
             "group relative p-6 rounded-xl border-2 border-border bg-card",
-            "hover:border-bce-cyan hover:shadow-lg transition-all duration-200",
+            "hover:border-brand-cyan hover:shadow-lg transition-all duration-200",
             "text-left h-full"
           )}
         >
           <div className="flex flex-col items-start gap-3 h-full">
-            <div className="w-12 h-12 rounded-full bg-bce-cyan/15 flex items-center justify-center flex-shrink-0">
-              <Sparkles className="w-6 h-6 text-bce-cyan" />
+            <div className="w-12 h-12 rounded-full bg-brand-cyan/15 flex items-center justify-center flex-shrink-0">
+              <Sparkles className="w-6 h-6 text-brand-cyan" />
             </div>
             <div className="space-y-2">
-              <h3 className="text-lg font-semibold text-foreground group-hover:text-bce-cyan transition-colors">
+              <h3 className="text-lg font-semibold text-foreground group-hover:text-brand-cyan transition-colors">
                 Goal Assistant
               </h3>
               <p className="text-sm text-muted-foreground">

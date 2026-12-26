@@ -23,10 +23,10 @@ const SuccessModal = ({ open, onClose, goal }: SuccessModalProps) => {
             <CheckCircle2 className="w-10 h-10 text-success" />
           </div>
           <DialogTitle className="text-2xl font-serif flex items-center justify-center gap-2">
-            Goal Submitted! <PartyPopper className="w-6 h-6 text-accent" />
+            Goal ready! <PartyPopper className="w-6 h-6 text-accent" />
           </DialogTitle>
           <DialogDescription className="text-base">
-            Congratulations! Your SMART goal has been successfully submitted.
+            Well done. It's on your list below, so you can copy it into your own plan.
           </DialogDescription>
         </DialogHeader>
         

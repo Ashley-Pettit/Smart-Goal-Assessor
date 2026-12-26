@@ -8,11 +8,11 @@ const About = () => {
     <div className="min-h-screen bg-background">
       {/* Accent bar */}
       <div className="h-1.5 flex">
-        <div className="flex-1 bg-bce-cyan" />
-        <div className="flex-1 bg-bce-purple" />
-        <div className="flex-1 bg-bce-green" />
-        <div className="flex-1 bg-bce-coral" />
-        <div className="flex-1 bg-bce-yellow" />
+        <div className="flex-1 bg-brand-cyan" />
+        <div className="flex-1 bg-brand-purple" />
+        <div className="flex-1 bg-brand-green" />
+        <div className="flex-1 bg-brand-coral" />
+        <div className="flex-1 bg-brand-yellow" />
       </div>
 
       <main className="container mx-auto px-4 py-10">
@@ -36,9 +36,9 @@ const About = () => {
 
           {/* Why */}
           <Section
-            icon={<Lightbulb className="w-6 h-6 text-bce-yellow" />}
+            icon={<Lightbulb className="w-6 h-6 text-brand-yellow" />}
             title="Why does this exist?"
-            color="border-bce-yellow"
+            color="border-brand-yellow"
           >
             <p>
               Setting effective goals is one of the most impactful things you can do for your career — but it's also one of the hardest. 
@@ -52,19 +52,19 @@ const About = () => {
 
           {/* What */}
           <Section
-            icon={<Target className="w-6 h-6 text-bce-cyan" />}
+            icon={<Target className="w-6 h-6 text-brand-cyan" />}
             title="What does it do?"
-            color="border-bce-cyan"
+            color="border-brand-cyan"
           >
             <p>The SMART Goal Assistant has two core tools:</p>
             <ul className="list-none space-y-3 mt-3">
               <FeatureItem
-                icon={<CheckCircle2 className="w-5 h-5 text-bce-green" />}
+                icon={<CheckCircle2 className="w-5 h-5 text-brand-green" />}
                 title="Goal Assistant"
                 description="Paste in a goal you've already written and get an instant SMART analysis. The AI evaluates each criterion — Specific, Measurable, Achievable, Relevant, and Time-bound — and gives you actionable suggestions to improve it."
               />
               <FeatureItem
-                icon={<Sparkles className="w-5 h-5 text-bce-purple" />}
+                icon={<Sparkles className="w-5 h-5 text-brand-purple" />}
                 title="Goal Ideas"
                 description="Not sure where to start? Choose between Performance goals (role-specific success and alignment) or Development goals (building skills, leadership, and capability), and the AI will generate tailored suggestions you can use as a starting point."
               />
@@ -73,24 +73,24 @@ const About = () => {
 
           {/* How */}
           <Section
-            icon={<Brain className="w-6 h-6 text-bce-purple" />}
+            icon={<Brain className="w-6 h-6 text-brand-purple" />}
             title="How does it work?"
-            color="border-bce-purple"
+            color="border-brand-purple"
           >
             <ol className="list-decimal list-inside space-y-2">
               <li><strong>Enter or generate a goal</strong> — type your own or use AI-generated ideas as inspiration.</li>
               <li><strong>AI analysis</strong> — the assistant evaluates your goal against each SMART criterion using a large language model.</li>
               <li><strong>Review feedback</strong> — see a colour-coded breakdown with a score and specific improvement suggestions for each criterion.</li>
-              <li><strong>Iterate and refine</strong> — edit your goal based on the feedback, re-analyze, and repeat until you're confident.</li>
-              <li><strong>Submit</strong> — once satisfied, submit your polished goal.</li>
+              <li><strong>Iterate and refine</strong> — edit your goal based on the feedback, check it again, and repeat until you're confident.</li>
+              <li><strong>Submit</strong> — once you're happy, add it to your list and copy it into your own plan.</li>
             </ol>
           </Section>
 
           {/* Who */}
           <Section
-            icon={<Users className="w-6 h-6 text-bce-coral" />}
+            icon={<Users className="w-6 h-6 text-brand-coral" />}
             title="Who is it for?"
-            color="border-bce-coral"
+            color="border-brand-coral"
           >
             <p>
               This tool is designed for <strong>anyone</strong> who sets goals as part of their work — whether during annual reviews, quarterly planning, or personal development. 

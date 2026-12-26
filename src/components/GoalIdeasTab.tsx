@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { ask } from "@/lib/api";
 import { toast } from "@/hooks/use-toast";
 import GoalTypeSelector from "@/components/GoalTypeSelector";
 import PerformanceGoalForm from "@/components/PerformanceGoalForm";
@@ -69,35 +69,21 @@ const GoalIdeasTab = ({ onOpenAssistant }: GoalIdeasTabProps) => {
     setState((prev) => ({ ...prev, isGenerating: true }));
 
     try {
-      const { data, error } = await supabase.functions.invoke("generate-goals", {
-        body: {
-          goalType: state.goalType,
-          performanceContext: state.goalType === "performance" ? state.performanceContext : undefined,
-          developmentContext: state.goalType === "development" ? state.developmentContext : undefined,
-          documents: state.uploadedDocuments.map((d) => ({
-            name: d.name,
-            content: d.content,
-          })),
-        },
+      const data = await ask<{ goals: GeneratedGoal[] }>("generate-goals", {
+        goalType: state.goalType,
+        performanceContext: state.goalType === "performance" ? state.performanceContext : undefined,
+        developmentContext: state.goalType === "development" ? state.developmentContext : undefined,
+        documents: state.uploadedDocuments.map((d) => ({ name: d.name, content: d.content.slice(0, 6000) })),
       });
-
-      if (error) {
-        throw new Error(error.message || "Failed to generate goals");
-      }
-
-      if (data.error) {
-        throw new Error(data.error);
-      }
 
       setState((prev) => ({
         ...prev,
-        generatedGoals: data.goals || [],
+        generatedGoals: data.goals,
         isGenerating: false,
       }));
     } catch (error) {
-      console.error("Generation error:", error);
       toast({
-        title: "Generation Failed",
+        title: "No ideas this time",
         description: error instanceof Error ? error.message : "Please try again",
         variant: "destructive",
       });
