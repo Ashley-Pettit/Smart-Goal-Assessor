@@ -83,6 +83,9 @@ const AnalysisResults = ({ analysis, isLoading, onReset, onSubmit, onUse }: Anal
                 ✨ Suggested Improved Goal
               </h3>
               <p className="text-foreground/90 italic">"{analysis.improvedGoal}"</p>
+              {/\[[^[\]]+\]/.test(analysis.improvedGoal) && (
+                <p className="text-sm text-muted-foreground mt-2">The parts in [brackets] are only examples. Change them to suit you.</p>
+              )}
               <Button variant="outline" size="sm" className="mt-4" onClick={() => onUse(analysis.improvedGoal)}>
                 <Pencil className="w-4 h-4" />
                 Use This as My Goal

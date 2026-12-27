@@ -48,8 +48,10 @@ const Index = () => {
     setAnalysis(null);
   };
   const handleSubmit = () => {
-    setSubmittedGoal(goal);
-    keep([goal, ...submittedGoals]);
+    // The examples in a suggested goal come in [brackets]. Once they've kept them, they're part of the goal
+    const done = goal.replace(/\[([^[\]]+)\]/g, "$1").trim();
+    setSubmittedGoal(done);
+    keep([done, ...submittedGoals]);
     setShowSuccess(true);
   };
   const keep = (goals: string[]) => {
